@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Dimitris C. Milionis | Contemporary Artist</title>
+  <meta name="description" content="Explore 40+ years of paintings, drawings, prints, and ideas by Dimitris C. Milionis. Contact the studio about acquisitions, commissions, and authentication.">
+  <meta name="author" content="Dimitris C. Milionis">
+  <link rel="canonical" href="https://dcMilionis.github.io/">
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Dimitris C. Milionis — Visual Artist">
+  <meta property="og:description" content="Paintings, drawings, and installations by Dimitris C. Milionis, from the 1980s to today.">
+  <meta property="og:url" content="https://dcMilionis.github.io/">
+  <meta property="og:image" content="https://dcMilionis.github.io/img/milionis_seal_logo.png">
+  <meta property="og:image:alt" content="Seal logo of Dimitris C. Milionis">
+  <meta property="og:locale" content="en_US">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dimitris C. Milionis — Visual Artist">
+  <meta name="twitter:description" content="Paintings, drawings, and installations by Dimitris C. Milionis, from the 1980s to today.">
+  <meta name="twitter:image" content="https://dcMilionis.github.io/img/milionis_seal_logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+  <button id="toggle-theme" type="button" aria-label="Toggle between day and night mode">
+    Night
+  </button>
+
+  <div id="volumeButtonWrapper">
+    <button id="volumeButton" type="button" aria-label="Toggle volume control">
+      <svg id="iconSVG" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"></svg>
+    </button>
+    <div id="volumeWrapper">
+      <label class="visually-hidden" for="volumeSlider">Background audio volume</label>
+      <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0">
+    </div>
+  </div>
+
+  <audio id="audioPlayer" loop preload="none">
+    <source src="/sea_sound.mp3" type="audio/mpeg">
+    Your browser does not support audio playback.
+  </audio>
+
+  <div class="logo-mark">
+    <a href="/" aria-label="Dimitris C. Milionis home">
+      <img class="logo" src="/img/milionis_seal_logo.png" alt="">
+    </a>
+  </div>
+
+  <header>
+    <div class="header-signature">
+      <img id="signature-header" src="/img/signature.png" alt="">
+    </div>
+    <h1 class="name-block">Dimitris C. Milionis</h1>
+  </header>
+
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="/" aria-current="page">Home</a>
+    <a href="/gallery.html">Gallery</a>
+    <a href="/projects.html">Projects</a>
+    <a href="/about.html">About</a>
+    <a href="/shop.html">Shop</a>
+    <a href="/catalogue-raisonne.html" aria-label="Catalogue raisonné">CR</a>
+    <a href="/links.html">Links</a>
+    <a href="mailto:dimitris@milionis.gr">Contact</a>
+  </nav>
+
+  <main>
+    <section id="gallery-preview" aria-labelledby="featured-works-heading">
+      <h2 id="featured-works-heading">Featured works</h2>
+
+      <div class="gallery">
+        <figure>
+          <img src="/images/1980s/artwork1.jpg" alt="Abstract painting by Dimitris C. Milionis, 1982" loading="lazy">
+          <figcaption>Work from the 1980s</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/1990s/artwork2.jpg" alt="Minimalist painting by Dimitris C. Milionis, 1992" loading="lazy">
+          <figcaption>Work from the 1990s</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/2000s/artwork3.jpg" alt="Symbolic painting exploring mythic duality by Dimitris C. Milionis, 2003" loading="lazy">
+          <figcaption>Work from the 2000s</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/2010s/artwork4.jpg" alt="Metaphysical painting by Dimitris C. Milionis, 2012" loading="lazy">
+          <figcaption>Work from the 2010s</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/2020s/artwork5.jpg" alt="Painting by Dimitris C. Milionis, 2024" loading="lazy">
+          <figcaption>Work from the 2020s (2024)</figcaption>
+        </figure>
+        <figure>
+          <img src="/images/2020s/artwork6.jpg" alt="Painting by Dimitris C. Milionis, 2025" loading="lazy">
+          <figcaption>Work from the 2020s (2025)</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer-wrapper">
+    <div id="footer"></div>
+  </div>
+
+  <button id="backToTop" type="button" aria-label="Back to top" hidden>
+    <img src="/img/arrow_top.svg" alt="" aria-hidden="true">
+  </button>
+
+  <script src="/js/nav.js"></script>
+  <script src="/js/signature_day_night.js"></script>
+  <script src="/js/theme.js"></script>
+
+  <script>
+    const footer = document.getElementById("footer");
+
+    fetch("/footer.html")
+      .then(response => {
+        if (!response.ok) {
+          throw new Error(`Footer request failed: ${response.status}`);
+        }
+        return response.text();
+      })
+      .then(html => {
+        footer.innerHTML = html;
+
+        const signature = document.getElementById("signature-footer");
+        if (signature) {
+          signature.src = document.body.classList.contains("dark-mode")
+            ? "/img/signature_dark.png"
+            : "/img/signature.png";
+        }
+      })
+      .catch(error => console.error("Could not load the footer:", error));
+
+    const backToTop = document.getElementById("backToTop");
+
+    window.addEventListener("scroll", () => {
+      backToTop.hidden = window.scrollY <= 100;
+    }, { passive: true });
+
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
